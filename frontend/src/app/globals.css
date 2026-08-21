@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Neutral, high-contrast clinical palette. Deep teal reads as medical without
+       tipping into the saturated blues every SaaS dashboard already uses. */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 174 84% 24%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 174 60% 96%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222 40% 20%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 44%;
+
+    --accent: 210 24% 94%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 349 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 158 64% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 90% 42%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 208 79% 42%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 214 20% 89%;
+    --input: 214 20% 86%;
+    --ring: 174 84% 30%;
+
+    --sidebar: 205 33% 15%;
+    --sidebar-foreground: 210 24% 88%;
+    --sidebar-muted: 210 14% 62%;
+    --sidebar-active: 174 62% 32%;
+    --sidebar-border: 205 25% 24%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* A visible, consistent focus ring is a hard requirement, not a preference. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Numeric columns line up when digits are tabular. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50
+      focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm
+      focus:font-medium focus:text-primary-foreground;
+  }
+
+  .surface {
+    @apply rounded-lg border border-border bg-card shadow-card;
+  }
+
+  .field-error {
+    @apply text-sm font-medium text-destructive;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

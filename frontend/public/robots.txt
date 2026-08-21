@@ -1,0 +1,3 @@
+# Ash Flow holds patient information. Nothing here should ever be indexed.
+User-agent: *
+Disallow: /

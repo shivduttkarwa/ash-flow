@@ -1,0 +1,23 @@
+# --- Core ---
+Django==5.2.8
+djangorestframework==3.16.1
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+django-filter==25.2
+drf-spectacular==0.28.0
+django-environ==0.12.0
+
+# --- Database / cache / queue ---
+psycopg[binary]==3.2.10
+redis==6.4.0
+celery==5.5.3
+django-celery-beat==2.9.0
+django-redis==6.0.0
+
+# --- Storage ---
+boto3==1.40.30
+
+# --- Runtime ---
+gunicorn==23.0.0
+whitenoise==6.9.0
+python-dateutil==2.9.0.post0
